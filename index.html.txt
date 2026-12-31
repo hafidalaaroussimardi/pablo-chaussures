@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SABO YA – Chaussures Homme 100% Cuir | Paiement à la livraison</title>
+<meta name="description" content="Chaussures artisanales 100% cuir – Paiement à la livraison partout au Maroc. Livraison gratuite à Fès.">
+<meta property="og:title" content="SABO YA – Chaussures Homme 100% Cuir">
+<meta property="og:description" content="Paiement à la livraison partout au Maroc. Fabrication artisanale marocaine.">
+<meta property="og:image" content="images/hero-blue.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span data-i18n="trustBadge">✅ Paiement à la livraison partout au Maroc — Livraison GRATUITE à Fès</span>
+  <button id="langSwitch" class="lang-btn">العربية</button>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-media">
+      <img id="heroImage" src="" alt="SABO YA">
+      <span class="brand-tag">PABLO CHOES</span>
+    </div>
+    <div class="hero-content">
+      <h1 id="productName">—</h1>
+      <div class="price-row">
+        <span class="price-old" id="oldPrice">— DH</span>
+        <span class="price" id="productPrice">—</span>
+        <span class="currency">DH</span>
+        <span class="discount-badge">-17%</span>
+      </div>
+      <p class="hero-desc" id="productDesc">—</p>
+      <ul class="hero-bullets">
+        <li data-i18n="bullet1">✅ 100% cuir véritable</li>
+        <li data-i18n="bullet2">✅ Souples, légères et confortables</li>
+        <li data-i18n="bullet3">✅ Fabrication artisanale marocaine</li>
+      </ul>
+      <div class="cod-badge" data-i18n="codMsg">Paiement à la livraison – Aucun paiement en ligne nécessaire.</div>
+      <div class="hero-ctas">
+        <a href="#order" class="btn btn-primary" data-i18n="ctaMain">Commander maintenant</a>
+        <a href="#gallery" class="btn btn-ghost" data-i18n="ctaSecondary">Découvrir le produit</a>
+      </div>
+      <a id="instaHeroLink" class="insta-hero-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span data-i18n="instaHero">Voir notre Instagram</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <h2 class="section-title" data-i18n="galleryTitle">Galerie du produit</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title" data-i18n="featuresTitle">Caractéristiques & avantages</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧵</div>
+        <h3 data-i18n="feat1Title">100% Cuir véritable</h3>
+        <p data-i18n="feat1Desc">Toutes les parties sont en cuir véritable, pour une durabilité et un style intemporel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🪶</div>
+        <h3 data-i18n="feat2Title">Ultra légères & souples</h3>
+        <p data-i18n="feat2Desc">Confort immédiat dès la première utilisation. Parfaites pour un usage quotidien.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🇲🇦</div>
+        <h3 data-i18n="feat3Title">Fabrication artisanale marocaine</h3>
+        <p data-i18n="feat3Desc">Nous sommes le fabricant direct — de l'atelier jusqu'à vous.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎁</div>
+        <h3 data-i18n="feat4Title">Cadeaux & fidélité</h3>
+        <p data-i18n="feat4Desc">Cadeaux réguliers et avantages réservés à nos clients fidèles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title" data-i18n="whyTitle">Pourquoi commander chez nous ?</h2>
+    <div class="why-grid">
+      <div class="why-item"><span>💵</span><p data-i18n="why1">Paiement à la livraison</p></div>
+      <div class="why-item"><span>🚚</span><p data-i18n="why2">Livraison partout au Maroc</p></div>
+      <div class="why-item"><span>🏭</span><p data-i18n="why3">Fabricant direct — pas d'intermédiaire</p></div>
+      <div class="why-item"><span>📞</span><p data-i18n="why4">Service client disponible</p></div>
+      <div class="why-item"><span>🔄</span><p data-i18n="why5">Échange de taille possible</p></div>
+      <div class="why-item"><span>🔔</span><p data-i18n="why6">Confirmation avant expédition</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title" data-i18n="howTitle">Comment commander ?</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><p data-i18n="step1">Choisissez votre couleur et votre taille.</p></div>
+      <div class="step"><div class="step-num">2</div><p data-i18n="step2">Remplissez le formulaire de commande.</p></div>
+      <div class="step"><div class="step-num">3</div><p data-i18n="step3">Nous vous contactons pour confirmer votre commande avant l'expédition.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order" class="section order-section">
+  <div class="container narrow">
+    <h2 class="section-title" data-i18n="orderTitle">Passer votre commande</h2>
+    <div class="cod-banner" data-i18n="codMsg">Paiement à la livraison – Aucun paiement en ligne nécessaire.</div>
+
+    <form id="orderForm" novalidate>
+      <div class="form-block">
+        <label class="form-label" data-i18n="colorLabel">Choisir la couleur *</label>
+        <div class="swatches" id="colorSwatches"></div>
+      </div>
+      <div class="form-block">
+        <label class="form-label" data-i18n="sizeLabel">Choisir la taille *</label>
+        <div class="sizes" id="sizeButtons"></div>
+      </div>
+      <div class="form-block">
+        <label class="form-label" data-i18n="qtyLabel">Quantité *</label>
+        <div class="qty-control">
+          <button type="button" id="qtyMinus">−</button>
+          <input type="number" id="qty" value="1" min="1" max="10" readonly>
+          <button type="button" id="qtyPlus">+</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="form-block">
+        <label class="form-label" data-i18n="nameLabel">Nom complet *</label>
+        <input type="text" id="fullName" required autocomplete="name">
+      </div>
+      <div class="form-block">
+        <label class="form-label" data-i18n="phoneLabel">Numéro de téléphone *</label>
+        <input type="tel" id="phone" required inputmode="tel" placeholder="06XXXXXXXX">
+      </div>
+      <div class="form-block">
+        <label class="form-label" data-i18n="emailLabel">Adresse e-mail *</label>
+        <input type="email" id="email" required autocomplete="email">
+      </div>
+      <div class="form-block">
+        <label class="form-label" data-i18n="cityLabel">Ville *</label>
+        <input type="text" id="city" required>
+      </div>
+      <div class="form-block">
+        <label class="form-label" data-i18n="addressLabel">Adresse complète *</label>
+        <textarea id="address" rows="2" required></textarea>
+      </div>
+      <div class="form-block">
+        <label class="form-label" data-i18n="notesLabel">Notes supplémentaires (optionnel)</label>
+        <textarea id="notes" rows="2"></textarea>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="marketingConsent">
+        <span data-i18n="consentLabel">J'accepte de recevoir des offres et des mises à jour par e-mail.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+        <span data-i18n="submitLabel">Confirmer ma commande</span>
+      </button>
+      <p class="form-error" id="formError" hidden></p>
+    </form>
+
+    <div id="successBox" class="success-box" hidden>
+      <div class="success-icon">✅</div>
+      <p data-i18n="successMsg">Merci ! Votre commande a bien été enregistrée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COD SECTION -->
+<section class="section section-alt">
+  <div class="container narrow cod-section">
+    <h2 class="section-title" data-i18n="codTitle">Paiement à la livraison</h2>
+    <p class="cod-desc" data-i18n="codDesc">Vous payez uniquement à la réception de votre commande. Aucun paiement en ligne n'est nécessaire.</p>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title" data-i18n="deliveryTitle">Informations de livraison</h2>
+    <ul class="delivery-list">
+      <li>🚚 <strong data-i18n="deliveryFees">Livraison GRATUITE à Fès • 30 DH pour les autres villes</strong></li>
+      <li>⏱️ <span data-i18n="deliveryTime">Délai estimé : 24h à 72h</span></li>
+      <li>🇲🇦 <span data-i18n="deliveryNote">Livraison disponible partout au Maroc.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RETURN POLICY -->
+<section class="section section-alt">
+  <div class="container narrow">
+    <h2 class="section-title" data-i18n="returnTitle">Essayage & échange</h2>
+    <div class="return-card">
+      <p data-i18n="returnText">Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible (50 DH d'acompte).</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM SHOWCASE -->
+<section class="section insta-section">
+  <div class="container narrow">
+    <h2 class="section-title" data-i18n="instaTitle">Suivez notre atelier</h2>
+    <div class="insta-card">
+      <div class="insta-header">
+        <div class="insta-avatar">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#igGrad)" stroke-width="2.5"/>
+            <circle cx="12" cy="12" r="4.5" stroke="url(#igGrad)" stroke-width="2.5"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="url(#igGrad)"/>
+            <defs>
+              <linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0">
+                <stop offset="0%" stop-color="#feda75"/>
+                <stop offset="25%" stop-color="#fa7e1e"/>
+                <stop offset="50%" stop-color="#d62976"/>
+                <stop offset="75%" stop-color="#962fbf"/>
+                <stop offset="100%" stop-color="#4f5bd5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="insta-info">
+          <h3 id="instaHandle">@pablochoes</h3>
+          <p data-i18n="instaSubtitle">Photos réelles • Vidéos en plein air • Coulisses de l'atelier</p>
+        </div>
+      </div>
+      <p class="insta-desc" data-i18n="instaDesc">Découvrez la vraie qualité de nos chaussures à travers des photos et vidéos prises dans la rue, et voyez comment elles sont fabriquées dans notre atelier marocain.</p>
+      <a id="instaLink" class="btn btn-insta" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span data-i18n="instaBtn">Suivre sur Instagram</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt">
+  <div class="container narrow">
+    <h2 class="section-title" data-i18n="faqTitle">Questions fréquentes</h2>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-content">
+    <p><strong>PABLO CHOES</strong> — <span data-i18n="footerText">Fabricant direct de chaussures en cuir au Maroc.</span></p>
+    <a id="instaFooterLink" class="footer-insta" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      <span>@pablochoes</span>
+    </a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lightbox-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Précédent">‹</button>
+  <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Suivant">›</button>
+  <div class="lightbox-content">
+    <img id="lbImage" src="" alt="">
+    <div class="lightbox-counter" id="lbCounter">1 / 8</div>
+  </div>
+  <div class="lightbox-thumbs" id="lbThumbs"></div>
+</div>
+
+<!-- FLOATING WHATSAPP + MOBILE CTA -->
+<a id="whatsappFloat" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28"><path fill="#fff" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.7.9 3.6 1.4 5.7 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9.9.9-4.8-.3-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.2-9.8 10.2zm5.5-7.6c-.3-.2-1.8-.9-2-1s-.4-.2-.6.2-.7.9-.9 1.1-.3.2-.6 0c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s-.2-.5 0-.6c.2-.2.4-.5.6-.7.2-.2.2-.4.3-.6s0-.4 0-.6c0-.2-.6-1.4-.8-1.9s-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4s-1 1-1 2.4 1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+<a href="#order" class="mobile-cta" data-i18n="ctaMain">Commander maintenant</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
