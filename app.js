@@ -1,409 +1,482 @@
-:root {
-  --bg: #ffffff;
-  --bg-alt: #f7f6f3;
-  --text: #1a1a1a;
-  --muted: #6b7280;
-  --primary: #16a34a;
-  --primary-dark: #15803d;
-  --gold: #c9a961;
-  --border: #e5e7eb;
-  --radius: 14px;
-  --shadow: 0 4px 20px rgba(0,0,0,.06);
-  --container: 1120px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  color: var(--text); background: var(--bg); line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: 60px;
-}
-html[dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
-.container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
-.container.narrow { max-width: 720px; }
+(function () {
+  "use strict";
 
-/* TOPBAR */
-.topbar {
-  background: var(--primary); color: #fff; font-size: 13px; font-weight: 600;
-  padding: 8px 16px; display: flex; justify-content: center;
-  align-items: center; gap: 12px; text-align: center;
-}
-.lang-btn {
-  background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4);
-  color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 12px;
-  cursor: pointer; font-weight: 600; font-family: inherit;
-}
+  const C = window.CONFIG;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
 
-/* HERO */
-.hero { padding: 28px 0 48px; }
-.hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-.hero-media {
-  position: relative; background: var(--bg-alt); border-radius: var(--radius);
-  overflow: hidden; aspect-ratio: 1/1; box-shadow: var(--shadow);
-}
-.hero-media img { width: 100%; height: 100%; object-fit: cover; }
-.brand-tag {
-  position: absolute; top: 12px; inset-inline-start: 12px;
-  background: rgba(0,0,0,.7); color: var(--gold);
-  padding: 4px 10px; border-radius: 6px; font-size: 11px;
-  font-weight: 800; letter-spacing: 1px;
-}
-.hero-content h1 { font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
-.price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-.price-old { font-size: 16px; color: var(--muted); text-decoration: line-through; }
-.price { font-size: 32px; font-weight: 800; color: var(--primary); }
-.currency { font-size: 16px; color: var(--muted); font-weight: 600; }
-.discount-badge {
-  background: #fee2e2; color: #dc2626; padding: 3px 8px;
-  border-radius: 6px; font-size: 13px; font-weight: 800;
-}
-.hero-desc { color: var(--muted); margin-bottom: 14px; font-size: 15px; }
-.hero-bullets { list-style: none; margin-bottom: 16px; }
-.hero-bullets li { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
-.cod-badge {
-  background: #ecfdf5; color: var(--primary-dark); border: 1px solid #a7f3d0;
-  padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-  margin-bottom: 18px; text-align: center;
-}
-.hero-ctas { display: flex; flex-direction: column; gap: 10px; }
+  const state = { color: null, size: null, qty: 1, lang: "fr" };
+  let lightboxImages = [];
+  let lightboxIndex = 0;
 
-/* BUTTONS */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
-  text-decoration: none; cursor: pointer; border: none; font-family: inherit;
-  transition: transform .15s, box-shadow .15s;
-}
-.btn:active { transform: scale(.98); }
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 20px rgba(22,163,74,.3); }
-.btn-primary:hover { background: var(--primary-dark); }
-.btn-ghost { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
-.btn-block { width: 100%; }
-.btn:disabled { opacity: .6; cursor: not-allowed; }
+  // ===== i18n =====
+  const I18N = {
+    fr: {
+      trustBadge: C.texts.trustBadgeFr,
+      codMsg: C.texts.codMsgFr,
+      ctaMain: "Commander maintenant",
+      ctaSecondary: "Découvrir le produit",
+      bullet1: "✅ 100% cuir véritable",
+      bullet2: "✅ Souples, légères et confortables",
+      bullet3: "✅ Fabrication artisanale marocaine",
+      galleryTitle: "Galerie du produit",
+      featuresTitle: "Caractéristiques & avantages",
+      feat1Title: "100% Cuir véritable",
+      feat1Desc: "Toutes les parties sont en cuir véritable, pour une durabilité et un style intemporel.",
+      feat2Title: "Ultra légères & souples",
+      feat2Desc: "Confort immédiat dès la première utilisation. Parfaites pour un usage quotidien.",
+      feat3Title: "Fabrication artisanale marocaine",
+      feat3Desc: "Nous sommes le fabricant direct — de l'atelier jusqu'à vous.",
+      feat4Title: "Cadeaux & fidélité",
+      feat4Desc: "Cadeaux réguliers et avantages réservés à nos clients fidèles.",
+      whyTitle: "Pourquoi commander chez nous ?",
+      why1: "Paiement à la livraison",
+      why2: "Livraison partout au Maroc",
+      why3: "Fabricant direct — pas d'intermédiaire",
+      why4: "Service client disponible",
+      why5: "Échange de taille possible",
+      why6: "Confirmation avant expédition",
+      howTitle: "Comment commander ?",
+      step1: "Choisissez votre couleur et votre taille.",
+      step2: "Remplissez le formulaire de commande.",
+      step3: "Nous vous contactons pour confirmer votre commande avant l'expédition.",
+      orderTitle: "Passer votre commande",
+      colorLabel: "Choisir la couleur *",
+      sizeLabel: "Choisir la taille *",
+      qtyLabel: "Quantité *",
+      nameLabel: "Nom complet *",
+      phoneLabel: "Numéro de téléphone *",
+      emailLabel: "Adresse e-mail *",
+      cityLabel: "Ville *",
+      addressLabel: "Adresse complète *",
+      notesLabel: "Notes supplémentaires (optionnel)",
+      consentLabel: "J'accepte de recevoir des offres et des mises à jour par e-mail.",
+      submitLabel: "Confirmer ma commande",
+      successMsg: C.texts.successFr,
+      codTitle: "Paiement à la livraison",
+      codDesc: "Vous payez uniquement à la réception de votre commande. Aucun paiement en ligne n'est nécessaire.",
+      deliveryTitle: "Informations de livraison",
+      deliveryFees: C.delivery.feesFr,
+      deliveryTime: C.delivery.timeFr,
+      deliveryNote: "Livraison disponible partout au Maroc.",
+      returnTitle: "Essayage & échange",
+      returnText: C.returnPolicy.textFr,
+      instaTitle: "Suivez notre atelier",
+      instaSubtitle: "Photos réelles • Vidéos en plein air • Coulisses de l'atelier",
+      instaDesc: "Découvrez la vraie qualité de nos chaussures à travers des photos et vidéos prises dans la rue, et voyez comment elles sont fabriquées dans notre atelier marocain.",
+      instaBtn: "Suivre sur Instagram",
+      instaHero: "Voir notre Instagram",
+      faqTitle: "Questions fréquentes",
+      footerText: "Fabricant direct de chaussures en cuir au Maroc."
+    },
+    ar: {
+      trustBadge: C.texts.trustBadgeAr,
+      codMsg: C.texts.codMsgAr,
+      ctaMain: "اطلب الآن",
+      ctaSecondary: "اكتشف المنتج",
+      bullet1: "✅ جلد طبيعي 100%",
+      bullet2: "✅ خفيفة ومرنة ومريحة",
+      bullet3: "✅ صناعة مغربية تقليدية",
+      galleryTitle: "معرض المنتج",
+      featuresTitle: "المميزات والفوائد",
+      feat1Title: "جلد طبيعي 100%",
+      feat1Desc: "جميع أجزاء الحذاء من الجلد الطبيعي، لمتانة وأناقة تدوم.",
+      feat2Title: "خفيفة ومرنة جداً",
+      feat2Desc: "راحة فورية من أول استعمال. مثالية للاستخدام اليومي.",
+      feat3Title: "صناعة مغربية تقليدية",
+      feat3Desc: "نحن المصنع مباشرة — من الورشة إليك.",
+      feat4Title: "هدايا وولاء",
+      feat4Desc: "هدايا منتظمة ومزايا خاصة لزبنائنا الأوفياء.",
+      whyTitle: "لماذا تطلب منا؟",
+      why1: "الدفع عند الاستلام",
+      why2: "التوصيل لجميع أنحاء المغرب",
+      why3: "المصنع مباشرة — بدون وسيط",
+      why4: "خدمة العملاء متاحة",
+      why5: "تبديل المقاس ممكن",
+      why6: "تأكيد الطلب قبل الإرسال",
+      howTitle: "كيف تطلب؟",
+      step1: "اختر اللون والمقاس.",
+      step2: "املأ نموذج الطلب.",
+      step3: "نتصل بك لتأكيد طلبك قبل الإرسال.",
+      orderTitle: "تقديم طلبك",
+      colorLabel: "اختر اللون *",
+      sizeLabel: "اختر المقاس *",
+      qtyLabel: "الكمية *",
+      nameLabel: "الاسم الكامل *",
+      phoneLabel: "رقم الهاتف *",
+      emailLabel: "البريد الإلكتروني *",
+      cityLabel: "المدينة *",
+      addressLabel: "العنوان الكامل *",
+      notesLabel: "ملاحظات إضافية (اختياري)",
+      consentLabel: "أوافق على تلقي العروض والتحديثات عبر البريد الإلكتروني.",
+      submitLabel: "تأكيد الطلب",
+      successMsg: C.texts.successAr,
+      codTitle: "الدفع عند الاستلام",
+      codDesc: "تدفع فقط عند استلام طلبك. لا حاجة للدفع عبر الإنترنت.",
+      deliveryTitle: "معلومات التوصيل",
+      deliveryFees: C.delivery.feesAr,
+      deliveryTime: C.delivery.timeAr,
+      deliveryNote: "التوصيل متاح لجميع أنحاء المغرب.",
+      returnTitle: "التجربة والتبديل",
+      returnText: C.returnPolicy.textAr,
+      instaTitle: "تابع ورشتنا على إنستغرام",
+      instaSubtitle: "صور حقيقية • فيديوهات في الهواء الطلق • كواليس الورشة",
+      instaDesc: "اكتشف الجودة الحقيقية لأحذيتنا من خلال صور وفيديوهات ملتقطة في الشارع، وشاهد كيف نصنعها في ورشتنا المغربية.",
+      instaBtn: "تابعنا على إنستغرام",
+      instaHero: "شاهد إنستغرام",
+      faqTitle: "الأسئلة الشائعة",
+      footerText: "المصنع المباشر للأحذية الجلدية في المغرب."
+    }
+  };
 
-/* SECTIONS */
-.section { padding: 44px 0; }
-.section-alt { background: var(--bg-alt); }
-.section-title { font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 26px; }
+  // ===== FAQ =====
+  const FAQ = {
+    fr: [
+      { q: "Le paiement se fait-il en ligne ?", a: "Non. Le paiement se fait uniquement à la livraison, en espèces, lorsque vous recevez votre commande." },
+      { q: "Comment fonctionne le paiement à la livraison ?", a: "Vous commandez sans payer en ligne. Vous payez le livreur au moment de la réception de votre colis." },
+      { q: "Livrez-vous partout au Maroc ?", a: "Oui, nous livrons partout au Maroc. La livraison est GRATUITE à Fès et coûte 30 DH pour les autres villes." },
+      { q: "Comment ma commande est-elle confirmée ?", a: "Après avoir passé votre commande, notre équipe vous contacte par téléphone pour confirmer les détails avant l'expédition." },
+      { q: "Puis-je modifier ma commande ?", a: "Contactez-nous dès que possible via WhatsApp pour modifier votre commande avant l'expédition." },
+      { q: "Que se passe-t-il si je suis absent lors de la livraison ?", a: "Le livreur vous contactera pour convenir d'un autre moment de livraison." },
+      { q: "Puis-je retourner ou échanger le produit ?", a: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible (50 DH d'acompte)." }
+    ],
+    ar: [
+      { q: "هل الدفع يتم عبر الإنترنت؟", a: "لا. الدفع يتم فقط عند الاستلام نقداً عند وصول طلبك." },
+      { q: "كيف يعمل الدفع عند الاستلام؟", a: "تطلب دون دفع مسبق. تدفع للموصل عند استلام الطرد." },
+      { q: "هل توصلون لجميع أنحاء المغرب؟", a: "نعم، نوصل لجميع أنحاء المغرب. التوصيل مجاني في فاس و30 درهم لباقي المدن." },
+      { q: "كيف يتم تأكيد طلبي؟", a: "بعد تقديم الطلب، يتصل بك فريقنا هاتفياً لتأكيد التفاصيل قبل الإرسال." },
+      { q: "هل يمكنني تعديل طلبي؟", a: "تواصل معنا عبر واتساب في أقرب وقت لتعديل طلبك قبل الإرسال." },
+      { q: "ماذا يحدث إذا لم أكن متواجداً عند التوصيل؟", a: "سيتصل بك الموصل لتحديد موعد آخر للتوصيل." },
+      { q: "هل يمكنني إرجاع أو استبدال المنتج؟", a: "يمكنك تجربة المنتج عند الاستلام. في حالة الحاجة لمقاس أصغر أو أكبر، يمكن التبديل (50 درهم كدفعة مسبقة)." }
+    ]
+  };
 
-/* GALLERY */
-.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.gallery-item {
-  position: relative; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden;
-  background: var(--bg-alt); box-shadow: var(--shadow); cursor: pointer;
-}
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
-.gallery-item:hover img { transform: scale(1.05); }
-.gallery-item::after {
-  content: "🔍"; position: absolute; bottom: 8px; inset-inline-end: 8px;
-  width: 28px; height: 28px; background: rgba(0,0,0,.6); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none;
-}
-.gallery-item:hover::after { opacity: 1; }
+  // ===== Product =====
+  function renderProduct() {
+    const p = C.product;
+    $("#productName").textContent = state.lang === "ar" ? p.nameAr : p.name;
+    $("#productPrice").textContent = p.price;
+    $("#oldPrice").textContent = p.oldPrice + " DH";
+    $("#productDesc").textContent = state.lang === "ar" ? p.descriptionAr : p.description;
+    $("#heroImage").src = p.heroImage;
+    $("#heroImage").alt = p.name;
+  }
 
-/* FEATURES */
-.features-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.feature-card {
-  background: #fff; border-radius: var(--radius); padding: 22px;
-  box-shadow: var(--shadow); text-align: center;
-}
-.feature-icon { font-size: 32px; margin-bottom: 8px; }
-.feature-card h3 { font-size: 16px; margin-bottom: 6px; font-weight: 700; }
-.feature-card p { font-size: 14px; color: var(--muted); }
+  // ===== Gallery + Lightbox =====
+  function renderGallery() {
+    const grid = $("#galleryGrid");
+    grid.innerHTML = "";
+    lightboxImages = C.product.gallery;
+    lightboxImages.forEach((src, i) => {
+      const div = document.createElement("div");
+      div.className = "gallery-item";
+      const img = document.createElement("img");
+      img.src = src; img.alt = `${C.product.name} – ${i + 1}`; img.loading = "lazy";
+      div.appendChild(img);
+      div.addEventListener("click", () => openLightbox(i));
+      grid.appendChild(div);
+    });
+  }
 
-/* WHY US */
-.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.why-item {
-  background: #fff; border-radius: var(--radius); padding: 16px 10px;
-  text-align: center; box-shadow: var(--shadow); border: 1px solid var(--border);
-}
-.why-item span { font-size: 24px; display: block; margin-bottom: 6px; }
-.why-item p { font-size: 12.5px; font-weight: 600; }
+  function openLightbox(index) {
+    lightboxIndex = index;
+    $("#lightbox").hidden = false;
+    document.body.style.overflow = "hidden";
+    buildThumbs();
+    updateLightbox();
+  }
+  function closeLightbox() {
+    $("#lightbox").hidden = true;
+    document.body.style.overflow = "";
+  }
+  function updateLightbox() {
+    $("#lbImage").src = lightboxImages[lightboxIndex];
+    $("#lbImage").alt = `${C.product.name} – ${lightboxIndex + 1}`;
+    $("#lbCounter").textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+    $$("#lbThumbs .lightbox-thumb").forEach((t, i) => t.classList.toggle("active", i === lightboxIndex));
+    const active = document.querySelector("#lbThumbs .lightbox-thumb.active");
+    if (active) active.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }
+  function buildThumbs() {
+    const wrap = $("#lbThumbs");
+    if (wrap.children.length === 0) {
+      lightboxImages.forEach((src, i) => {
+        const btn = document.createElement("button");
+        btn.className = "lightbox-thumb"; btn.type = "button";
+        btn.setAttribute("aria-label", `Image ${i + 1}`);
+        const img = document.createElement("img");
+        img.src = src; img.alt = `${C.product.name} – ${i + 1}`; img.loading = "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", () => { lightboxIndex = i; updateLightbox(); });
+        wrap.appendChild(btn);
+      });
+    }
+  }
+  function nextImage() { lightboxIndex = (lightboxIndex + 1) % lightboxImages.length; updateLightbox(); }
+  function prevImage() { lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; updateLightbox(); }
 
-/* STEPS */
-.steps { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.step {
-  background: #fff; border-radius: var(--radius); padding: 20px;
-  box-shadow: var(--shadow); display: flex; gap: 14px; align-items: flex-start;
-}
-.step-num {
-  flex-shrink: 0; width: 34px; height: 34px; background: var(--primary);
-  color: #fff; border-radius: 50%; display: flex; align-items: center;
-  justify-content: center; font-weight: 800;
-}
-.step p { font-size: 14px; }
+  function initLightbox() {
+    $("#lbClose").addEventListener("click", closeLightbox);
+    $("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLightbox(); });
+    $("#lbNext").addEventListener("click", (e) => { e.stopPropagation(); nextImage(); });
+    $("#lbPrev").addEventListener("click", (e) => { e.stopPropagation(); prevImage(); });
+    document.addEventListener("keydown", (e) => {
+      if ($("#lightbox").hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") nextImage();
+      if (e.key === "ArrowLeft") prevImage();
+    });
+    let startX = 0;
+    const lb = $("#lightbox");
+    lb.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].screenX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      const diff = startX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) < 50) return;
+      if (diff > 0) nextImage(); else prevImage();
+    }, { passive: true });
+  }
 
-/* ORDER */
-.order-section { background: #fff; }
-.cod-banner {
-  background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--primary-dark);
-  padding: 12px 16px; border-radius: 10px; text-align: center;
-  font-weight: 600; font-size: 14px; margin-bottom: 20px;
-}
-#orderForm {
-  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 22px; box-shadow: var(--shadow);
-}
-.form-block { margin-bottom: 16px; }
-.form-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-input[type="text"], input[type="tel"], input[type="email"],
-input[type="number"], textarea {
-  width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
-  border-radius: 10px; font-family: inherit; font-size: 15px;
-  background: #fff; color: var(--text); transition: border-color .15s;
-}
-input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-textarea { resize: vertical; }
+  // ===== Variants =====
+  function renderSwatches() {
+    const wrap = $("#colorSwatches"); wrap.innerHTML = "";
+    C.colors.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "swatch";
+      btn.style.background = c.hex; btn.dataset.color = c.id;
+      btn.setAttribute("aria-label", state.lang === "ar" ? c.labelAr : c.labelFr);
+      btn.addEventListener("click", () => selectColor(c.id));
+      wrap.appendChild(btn);
+    });
+  }
+  function selectColor(id) {
+    state.color = id;
+    $$("#colorSwatches .swatch").forEach((b) => b.classList.toggle("selected", b.dataset.color === id));
+    if (C.product.images[id]) $("#heroImage").src = C.product.images[id];
+  }
 
-.swatches { display: flex; gap: 12px; flex-wrap: wrap; }
-.swatch {
-  width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff;
-  box-shadow: 0 0 0 2px var(--border); cursor: pointer;
-  transition: transform .1s, box-shadow .1s; padding: 0;
-}
-.swatch:hover { transform: scale(1.05); }
-.swatch.selected { box-shadow: 0 0 0 3px var(--primary); transform: scale(1.08); }
+  function renderSizes() {
+    const wrap = $("#sizeButtons"); wrap.innerHTML = "";
+    C.sizes.forEach((s) => {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "size-btn"; btn.textContent = s; btn.dataset.size = s;
+      btn.addEventListener("click", () => selectSize(s));
+      wrap.appendChild(btn);
+    });
+  }
+  function selectSize(s) {
+    state.size = s;
+    $$("#sizeButtons .size-btn").forEach((b) => b.classList.toggle("selected", b.dataset.size === s));
+  }
 
-.sizes { display: flex; gap: 10px; flex-wrap: wrap; }
-.size-btn {
-  min-width: 52px; padding: 10px 14px; border: 1.5px solid var(--border);
-  background: #fff; border-radius: 10px; font-weight: 700; font-size: 15px;
-  cursor: pointer; font-family: inherit; color: var(--text); transition: all .15s;
-}
-.size-btn:hover { border-color: var(--primary); }
-.size-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  function initQty() {
+    const qty = $("#qty");
+    $("#qtyMinus").addEventListener("click", () => { const v = Math.max(1, parseInt(qty.value, 10) - 1); qty.value = v; state.qty = v; });
+    $("#qtyPlus").addEventListener("click", () => { const v = Math.min(10, parseInt(qty.value, 10) + 1); qty.value = v; state.qty = v; });
+  }
 
-.qty-control {
-  display: inline-flex; align-items: center; gap: 4px;
-  border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden;
-}
-.qty-control button {
-  width: 40px; height: 40px; background: var(--bg-alt); border: none;
-  font-size: 20px; cursor: pointer; font-weight: 700; color: var(--text);
-}
-.qty-control input {
-  width: 50px; text-align: center; border: none; font-size: 16px;
-  font-weight: 700; background: #fff; padding: 0;
-}
-.divider { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
-.consent {
-  display: flex; gap: 10px; align-items: flex-start; font-size: 13px;
-  color: var(--muted); margin: 14px 0 18px; cursor: pointer;
-}
-.consent input { margin-top: 3px; width: 16px; height: 16px; }
-.form-error { color: #dc2626; font-size: 13px; margin-top: 10px; text-align: center; font-weight: 600; }
+  // ===== FAQ =====
+  function renderFaq() {
+    const wrap = $("#faq"); wrap.innerHTML = "";
+    (FAQ[state.lang] || FAQ.fr).forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "faq-item";
+      div.innerHTML = `<button class="faq-q" type="button">${item.q}</button><div class="faq-a"><p>${item.a}</p></div>`;
+      div.querySelector(".faq-q").addEventListener("click", () => div.classList.toggle("open"));
+      wrap.appendChild(div);
+    });
+  }
 
-.success-box {
-  background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius);
-  padding: 28px 22px; text-align: center; margin-top: 20px;
-}
-.success-icon { font-size: 40px; margin-bottom: 10px; }
-.success-box p { color: var(--primary-dark); font-weight: 600; font-size: 15px; }
+  // ===== Language =====
+  function applyLanguage(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    const dict = I18N[lang];
+    $$("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    $("#langSwitch").textContent = lang === "ar" ? "Français" : "العربية";
+    renderProduct();
+    renderSwatches();
+    renderFaq();
+    updateWhatsapp();
+  }
 
-/* COD */
-.cod-section { text-align: center; }
-.cod-desc { font-size: 16px; color: var(--text); max-width: 520px; margin: 0 auto; font-weight: 500; }
+  // ===== WhatsApp & Instagram =====
+  function updateWhatsapp() {
+    const msg = state.lang === "ar" ? C.whatsapp.messageAr : C.whatsapp.messageFr;
+    $("#whatsappFloat").href = `https://wa.me/${C.whatsapp.number}?text=${encodeURIComponent(msg)}`;
+  }
+  function setupInstagramLinks() {
+    ["#instaLink", "#instaHeroLink", "#instaFooterLink"].forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el) el.href = C.instagram.url;
+    });
+    const handle = document.getElementById("instaHandle");
+    if (handle) handle.textContent = C.instagram.handle;
+  }
 
-/* DELIVERY */
-.delivery-list { list-style: none; max-width: 520px; margin: 0 auto; }
-.delivery-list li {
-  padding: 14px 18px; background: var(--bg-alt); border-radius: 10px;
-  margin-bottom: 10px; font-size: 14px; font-weight: 500;
-  border-inline-start: 4px solid var(--primary);
-}
+  // ===== Validation =====
+  function validateForm() {
+    const L = state.lang === "ar";
+    const errors = [];
+    if (!state.color) errors.push(L ? "الرجاء اختيار اللون." : "Veuillez choisir une couleur.");
+    if (!state.size) errors.push(L ? "الرجاء اختيار المقاس." : "Veuillez choisir une taille.");
+    if (!$("#fullName").value.trim()) errors.push(L ? "الرجاء إدخال الاسم." : "Veuillez entrer votre nom.");
+    if (!/^[0-9+\s-]{8,}$/.test($("#phone").value.trim())) errors.push(L ? "رقم هاتف غير صالح." : "Numéro de téléphone invalide.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim())) errors.push(L ? "بريد إلكتروني غير صالح." : "E-mail invalide.");
+    if (!$("#city").value.trim()) errors.push(L ? "الرجاء إدخال المدينة." : "Veuillez entrer votre ville.");
+    if (!$("#address").value.trim()) errors.push(L ? "الرجاء إدخال العنوان." : "Veuillez entrer votre adresse.");
+    return errors;
+  }
 
-/* RETURN */
-.return-card {
-  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 22px; box-shadow: var(--shadow); font-size: 14.5px; line-height: 1.7;
-}
+  // ===== Submit =====
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const errorBox = $("#formError");
+    errorBox.hidden = true;
+    const errors = validateForm();
+    if (errors.length) {
+      errorBox.textContent = errors.join(" ");
+      errorBox.hidden = false;
+      return;
+    }
 
-/* FAQ */
-.faq-item {
-  background: #fff; border: 1px solid var(--border); border-radius: 10px;
-  margin-bottom: 10px; overflow: hidden;
-}
-.faq-q {
-  width: 100%; background: #fff; border: none; padding: 16px 18px;
-  text-align: start; font-weight: 700; font-size: 14px; cursor: pointer;
-  font-family: inherit; color: var(--text); display: flex;
-  justify-content: space-between; align-items: center; gap: 12px;
-}
-.faq-q::after {
-  content: "+"; font-size: 22px; font-weight: 700; color: var(--primary);
-  transition: transform .2s; flex-shrink: 0;
-}
-.faq-item.open .faq-q::after { transform: rotate(45deg); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height .25s ease; padding: 0 18px; color: var(--muted); font-size: 14px; }
-.faq-item.open .faq-a { max-height: 400px; padding: 0 18px 16px; }
+    const city = $("#city").value.trim();
+    const isFreeCity = city.toLowerCase().includes(C.delivery.cityFree.toLowerCase());
+    const deliveryFee = isFreeCity ? 0 : 30;
+    const total = C.product.price * state.qty + deliveryFee;
 
-/* FOOTER */
-.footer { background: #111; color: #aaa; padding: 28px 0; text-align: center; font-size: 13px; }
-.footer-content { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.footer-insta {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: #ff6b9d; font-weight: 700; font-size: 14px; text-decoration: none;
-  padding: 8px 14px; border-radius: 10px; background: rgba(255,107,157,.12);
-  transition: background .15s;
-}
-.footer-insta:hover { background: rgba(255,107,157,.22); }
+    const payload = {
+      date: new Date().toISOString(),
+      product: C.product.name,
+      price: C.product.price,
+      currency: C.product.currency,
+      color: state.color,
+      size: state.size,
+      quantity: state.qty,
+      deliveryFee,
+      total,
+      fullName: $("#fullName").value.trim(),
+      phone: $("#phone").value.trim(),
+      email: $("#email").value.trim(),
+      city,
+      address: $("#address").value.trim(),
+      notes: $("#notes").value.trim(),
+      marketingConsent: $("#marketingConsent").checked ? "OUI" : "NON",
+      lang: state.lang,
+      source: "landing-page",
+      pageUrl: window.location.href
+    };
 
-/* FLOATING WHATSAPP */
-.whatsapp-float {
-  position: fixed; bottom: 90px; inset-inline-end: 16px;
-  width: 56px; height: 56px; background: #25d366; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(37,211,102,.4); z-index: 90;
-  transition: transform .2s;
-}
-.whatsapp-float:hover { transform: scale(1.08); }
+    const btn = $("#submitBtn");
+    btn.disabled = true;
+    trackEvent("InitiateCheckout", { value: total, currency: payload.currency });
 
-/* MOBILE CTA */
-.mobile-cta {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: var(--primary); color: #fff; text-align: center;
-  padding: 16px; font-weight: 800; font-size: 16px;
-  text-decoration: none; z-index: 80;
-  box-shadow: 0 -4px 20px rgba(0,0,0,.1);
-}
-.mobile-cta:hover { background: var(--primary-dark); }
+    try {
+      if (C.orderEndpoint.includes("XXXXXXXX")) {
+        console.log("MODE TEST — payload:", payload);
+        await new Promise((r) => setTimeout(r, 800));
+      } else {
+        await fetch(C.orderEndpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      }
 
-/* INSTAGRAM HERO LINK */
-.insta-hero-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 14px; color: #d62976; font-weight: 700; font-size: 14px;
-  text-decoration: none; padding: 8px 14px; border-radius: 10px;
-  background: #fff5fa; border: 1px solid #fbcfe8;
-  transition: background .15s, transform .15s;
-}
-.insta-hero-link:hover { background: #fce7f3; transform: translateY(-1px); }
-html[dir="rtl"] .insta-hero-link { flex-direction: row-reverse; }
+      $("#orderForm").hidden = true;
+      $("#successBox").hidden = false;
+      $("#successBox").scrollIntoView({ behavior: "smooth", block: "center" });
+      trackEvent("Purchase", { value: total, currency: payload.currency });
 
-/* INSTAGRAM SECTION */
-.insta-section { background: #fff; }
-.insta-card {
-  background: linear-gradient(135deg, #fff5fa 0%, #fef3c7 100%);
-  border: 1px solid #fbcfe8; border-radius: var(--radius);
-  padding: 26px 22px; text-align: center; box-shadow: var(--shadow);
-}
-.insta-header {
-  display: flex; align-items: center; justify-content: center;
-  gap: 14px; margin-bottom: 16px; flex-wrap: wrap;
-}
-.insta-avatar {
-  width: 64px; height: 64px; border-radius: 50%; background: #fff;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 14px rgba(214,41,118,.2); flex-shrink: 0;
-}
-.insta-info h3 { font-size: 20px; font-weight: 800; color: #d62976; margin-bottom: 4px; }
-.insta-info p { font-size: 13px; color: var(--muted); font-weight: 600; }
-.insta-desc { font-size: 14.5px; color: var(--text); margin-bottom: 20px; line-height: 1.6; }
-.btn-insta {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  background: linear-gradient(135deg, #fa7e1e 0%, #d62976 50%, #962fbf 100%);
-  color: #fff; padding: 14px 26px; border-radius: 12px;
-  font-weight: 800; font-size: 15px; text-decoration: none;
-  box-shadow: 0 6px 20px rgba(214,41,118,.35);
-  transition: transform .15s, box-shadow .15s;
-}
-.btn-insta:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(214,41,118,.45); }
-.btn-insta svg { flex-shrink: 0; }
+    } catch (err) {
+      errorBox.textContent = state.lang === "ar"
+        ? "حدث خطأ. الرجاء المحاولة مرة أخرى أو التواصل عبر واتساب."
+        : "Une erreur s'est produite. Veuillez réessayer ou nous contacter sur WhatsApp.";
+      errorBox.hidden = false;
+      btn.disabled = false;
+    }
+  }
 
-/* ===== LIGHTBOX ===== */
-.lightbox {
-  position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 999;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 20px; animation: lbFadeIn .2s ease;
-}
-.lightbox[hidden] { display: none; }
-@keyframes lbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  // ===== Tracking =====
+  function initTracking() {
+    const { metaPixelId, tiktokPixelId, ga4Id } = C.tracking;
+    if (metaPixelId) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', metaPixelId);
+      fbq('track', 'PageView');
+      fbq('track', 'ViewContent', { content_name: C.product.name, value: C.product.price, currency: C.product.currency });
+    }
+    if (tiktokPixelId) {
+      !function (w, d, t) {
+        w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
+        ttq.methods = ["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];
+        ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } };
+        for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+        ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e };
+        ttq.load = function (e, n) {
+          var i = "https://analytics.tiktok.com/i18n/pixel/events.js";
+          ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = i;
+          ttq._t = ttq._t || {}; ttq._t[e] = +new Date;
+          ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+          var o = d.createElement("script"); o.type = "text/javascript"; o.async = !0;
+          o.src = i + "?sdkid=" + e + "&lib=" + t;
+          var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(o, a);
+        };
+        ttq.load(tiktokPixelId);
+        ttq.page();
+      }(window, document, "ttq");
+    }
+    if (ga4Id) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", ga4Id);
+    }
+  }
 
-.lightbox-content {
-  position: relative; max-width: 900px; max-height: 75vh; width: 100%;
-  display: flex; align-items: center; justify-content: center;
-}
-.lightbox-content img {
-  max-width: 100%; max-height: 75vh; object-fit: contain;
-  border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.5);
-  animation: lbZoomIn .25s ease;
-}
-@keyframes lbZoomIn { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  function trackEvent(name, params) {
+    if (window.fbq) {
+      const map = { InitiateCheckout: "InitiateCheckout", Purchase: "Purchase" };
+      if (map[name]) fbq("track", map[name], params);
+    }
+    if (window.ttq) {
+      const map = { InitiateCheckout: "InitiateCheckout", Purchase: "CompletePayment" };
+      if (map[name]) ttq.track(map[name], params);
+    }
+    if (window.gtag) {
+      const map = { InitiateCheckout: "begin_checkout", Purchase: "purchase" };
+      if (map[name]) gtag("event", map[name], params);
+    }
+  }
 
-.lightbox-counter {
-  position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
-  color: #fff; background: rgba(255,255,255,.15); padding: 6px 14px;
-  border-radius: 20px; font-size: 13px; font-weight: 700;
-  letter-spacing: 1px; backdrop-filter: blur(6px);
-}
+  // ===== Init =====
+  function init() {
+    renderProduct();
+    renderGallery();
+    renderSwatches();
+    renderSizes();
+    initQty();
+    initLightbox();
+    initTracking();
+    setupInstagramLinks();
+    applyLanguage("fr");
+    $("#langSwitch").addEventListener("click", () => {
+      applyLanguage(state.lang === "fr" ? "ar" : "fr");
+    });
+    $("#orderForm").addEventListener("submit", handleSubmit);
+  }
 
-.lightbox-close {
-  position: absolute; top: 16px; inset-inline-end: 16px;
-  width: 44px; height: 44px; background: rgba(255,255,255,.15);
-  border: none; border-radius: 50%; color: #fff; font-size: 20px;
-  font-weight: 700; cursor: pointer; display: flex; align-items: center;
-  justify-content: center; transition: background .15s, transform .15s;
-  z-index: 10; backdrop-filter: blur(6px);
-}
-.lightbox-close:hover { background: rgba(255,255,255,.3); transform: rotate(90deg); }
-
-.lightbox-nav {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  width: 48px; height: 48px; background: rgba(255,255,255,.15);
-  border: none; border-radius: 50%; color: #fff; font-size: 32px;
-  font-weight: 300; line-height: 1; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: background .15s, transform .15s; z-index: 10;
-  backdrop-filter: blur(6px); user-select: none;
-}
-.lightbox-nav:hover { background: rgba(255,255,255,.3); transform: translateY(-50%) scale(1.08); }
-.lightbox-prev { inset-inline-start: 16px; }
-.lightbox-next { inset-inline-end: 16px; }
-
-.lightbox-thumbs {
-  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 8px; max-width: 95vw; overflow-x: auto;
-  padding: 8px 12px; background: rgba(0,0,0,.4); border-radius: 12px;
-  backdrop-filter: blur(8px); scrollbar-width: thin;
-}
-.lightbox-thumbs::-webkit-scrollbar { height: 4px; }
-.lightbox-thumbs::-webkit-scrollbar-thumb { background: rgba(255,255,255,.4); border-radius: 4px; }
-.lightbox-thumb {
-  width: 56px; height: 56px; border-radius: 8px; overflow: hidden;
-  cursor: pointer; border: 2px solid transparent; flex-shrink: 0;
-  transition: border-color .15s, transform .15s; padding: 0; background: #333;
-}
-.lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lightbox-thumb:hover { transform: scale(1.06); }
-.lightbox-thumb.active { border-color: var(--primary); transform: scale(1.08); }
-
-@media (max-width: 640px) {
-  .lightbox-nav { width: 40px; height: 40px; font-size: 26px; }
-  .lightbox-prev { inset-inline-start: 8px; }
-  .lightbox-next { inset-inline-end: 8px; }
-  .lightbox-close { top: 10px; inset-inline-end: 10px; width: 40px; height: 40px; }
-  .lightbox-thumb { width: 44px; height: 44px; }
-  .lightbox-counter { bottom: -34px; font-size: 12px; }
-}
-
-/* RESPONSIVE */
-@media (min-width: 768px) {
-  .hero { padding: 60px 0 80px; }
-  .hero-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
-  .hero-content h1 { font-size: 34px; }
-  .price { font-size: 40px; }
-  .hero-ctas { flex-direction: row; }
-  .features-grid { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: repeat(3, 1fr); }
-  .why-grid { grid-template-columns: repeat(3, 1fr); }
-  .section { padding: 64px 0; }
-  .section-title { font-size: 28px; }
-  .mobile-cta { display: none; }
-  .whatsapp-float { bottom: 24px; }
-  body { padding-bottom: 0; }
-  .footer-content { flex-direction: row; justify-content: center; gap: 24px; }
-}
-@media (min-width: 1024px) {
-  .features-grid { grid-template-columns: repeat(4, 1fr); }
-}
+  document.addEventListener("DOMContentLoaded", init);
+})();
