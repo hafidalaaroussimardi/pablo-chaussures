@@ -13,20 +13,20 @@ window.CONFIG = {
     description: "Chaussures artisanales 100% cuir, souples et légères. Fabrication locale marocaine, directement de notre atelier. Confort, élégance et qualité garantie.",
     descriptionAr: "أحذية جلدية 100% مصنوعة يدوياً، مرنة وخفيفة جداً. صناعة محلية مغربية مباشرة من ورشتنا. راحة وأناقة وجودة مضمونة.",
     images: {
-      black: "images/color-black.jpg",
-      blue:  "images/color-blue.jpg",
-      brown: "images/color-brown.jpg"
+      black: "color-black.jpg",
+      blue:  "color-blue.jpg",
+      brown: "color-brown.jpg"
     },
-    heroImage: "images/hero-blue.jpg",
+    heroImage: "hero-blue.jpg",
     gallery: [
-      "images/hero-blue.jpg",
-      "images/color-black.jpg",
-      "images/color-brown.jpg",
-      "images/color-blue.jpg",
-      "images/gallery-1.jpg",
-      "images/gallery-2.jpg",
-      "images/gallery-3.jpg",
-      "images/gallery-4.jpg"
+      "hero-blue.jpg",
+      "color-black.jpg",
+      "color-brown.jpg",
+      "color-blue.jpg",
+      "gallery-1.jpg",
+      "gallery-2.jpg",
+      "gallery-3.jpg",
+      "gallery-4.jpg"
     ]
   },
 
