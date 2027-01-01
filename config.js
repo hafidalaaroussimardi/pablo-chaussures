@@ -64,7 +64,7 @@ window.CONFIG = {
   },
 
   // ⚠️ IMPORTANT: استبدل XXXXXXXX برابط Apps Script بعد النشر (المرحلة 4)
-  orderEndpoint: "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbxtJsQ5MyXBmvs9TdE5It1ZozV8Uzfb5qYSEGsZgCFHyP3DQisTy6PB6KhNpUvGwd3Ypg/exec/exec",
+  orderEndpoint: "https://script.google.com/macros/s/XXXXXXXX/exec",
 
   tracking: {
     metaPixelId: "189764237857190",
