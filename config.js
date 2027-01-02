@@ -66,8 +66,8 @@ window.CONFIG = {
     handle: "@pablochoes"
   },
 
-  // ✅ الرابط الصحيح (Web App URL)
-  orderEndpoint: "https://script.google.com/macros/s/AKfycbxXl4sW6FiOQ56Yvixmv1s1HTxZxYCYAAeiXtgBFKQsNa6jK7ja-Zxli4emmSCpRGBZ7Q/exec",
+  // ⚠️ الرابط الحقيقي من Apps Script (تم استبداله)
+  orderEndpoint: "https://script.google.com/macros/s/AKfycbx14sw6F1OQ56VY1xmv1s1HTxZCYAAe1xtgBFkQSNa6K7ja-Zxli4emmScpRG8Z7Q/exec",
 
   tracking: {
     metaPixelId: "189764237857190",
