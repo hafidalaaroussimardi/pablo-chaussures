@@ -138,7 +138,7 @@
       { q: "Comment ma commande est-elle confirmée ?", a: "Après avoir passé votre commande, notre équipe vous contacte par téléphone pour confirmer les détails avant l'expédition." },
       { q: "Puis-je modifier ma commande ?", a: "Contactez-nous dès que possible via WhatsApp pour modifier votre commande avant l'expédition." },
       { q: "Que se passe-t-il si je suis absent lors de la livraison ?", a: "Le livreur vous contactera pour convenir d'un autre moment de livraison." },
-      { q: "Puis-je retourner ou échanger le produit ?", a: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible (50 DH d'acompte)." }
+      { q: { q: "Puis-je retourner ou échanger le produit ?", a: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible gratuitement." },
     ],
     ar: [
       { q: "هل الدفع يتم عبر الإنترنت؟", a: "لا. الدفع يتم فقط عند الاستلام نقداً عند وصول طلبك." },
@@ -147,7 +147,7 @@
       { q: "كيف يتم تأكيد طلبي؟", a: "بعد تقديم الطلب، يتصل بك فريقنا هاتفياً لتأكيد التفاصيل قبل الإرسال." },
       { q: "هل يمكنني تعديل طلبي؟", a: "تواصل معنا عبر واتساب في أقرب وقت لتعديل طلبك قبل الإرسال." },
       { q: "ماذا يحدث إذا لم أكن متواجداً عند التوصيل؟", a: "سيتصل بك الموصل لتحديد موعد آخر للتوصيل." },
-      { q: "هل يمكنني إرجاع أو استبدال المنتج؟", a: "يمكنك تجربة المنتج عند الاستلام. في حالة الحاجة لمقاس أصغر أو أكبر، يمكن التبديل (50 درهم كدفعة مسبقة)." }
+      { q: { q: "هل يمكنني إرجاع أو استبدال المنتج؟", a: "يمكنك تجربة المنتج عند الاستلام. في حالة الحاجة لمقاس أصغر أو أكبر، يمكن التبديل مجاناً." }
     ]
   };
 
