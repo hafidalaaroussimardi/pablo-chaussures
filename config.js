@@ -1,9 +1,8 @@
 // ============================================================
 //  CONFIG — PABLO CHOES / SABO YA
-//  عدّل كل شيء من هنا فقط
+//  النسخة النهائية — لا تعدّل إلا القيم بين الأقواس
 // ============================================================
 window.CONFIG = {
-
   product: {
     name: "SABO YA – Chaussures Homme 100% Cuir",
     nameAr: "صابو يا – أحذية رجالية جلد 100%",
@@ -14,7 +13,7 @@ window.CONFIG = {
     descriptionAr: "أحذية جلدية 100% مصنوعة يدوياً، مرنة وخفيفة جداً. صناعة محلية مغربية مباشرة من ورشتنا. راحة وأناقة وجودة مضمونة.",
     images: {
       black: "color-black.jpg",
-      blue:  "color-blue.jpg",
+      blue: "color-blue.jpg",
       brown: "color-brown.jpg"
     },
     heroImage: "hero-blue.jpg",
@@ -29,14 +28,12 @@ window.CONFIG = {
       "gallery-4.jpg"
     ]
   },
-
   colors: [
-    { id: "black", labelFr: "Noir",       labelAr: "أسود",      hex: "#1a1a1a" },
-    { id: "blue",  labelFr: "Bleu foncé", labelAr: "أزرق غامق", hex: "#1e3a5f" },
-    { id: "brown", labelFr: "Marron",     labelAr: "بني",       hex: "#5c4033" }
+    { id: "black", labelFr: "Noir", labelAr: "أسود", hex: "#1a1a1a" },
+    { id: "blue", labelFr: "Bleu foncé", labelAr: "أزرق غامق", hex: "#1e3a5f" },
+    { id: "brown", labelFr: "Marron", labelAr: "بني", hex: "#5c4033" }
   ],
   sizes: ["40", "41", "42", "43", "44"],
-
   delivery: {
     feesFr: "Livraison GRATUITE partout au Maroc (offre spéciale Nouvel An) 🎉",
     feesAr: "التوصيل مجاني لجميع أنحاء المغرب (عرض خاص بمناسبة السنة الجديدة) 🎉",
@@ -47,34 +44,27 @@ window.CONFIG = {
     freeShipping: true,
     standardFee: 30
   },
-
   returnPolicy: {
-    titleFr: "Essayage à la réception & échange de taille",
-    titleAr: "التجربة عند الاستلام وتبديل المقاس",
-    textFr: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible (50 DH d'acompte).",
-    textAr: "يمكنك تجربة المنتج عند الاستلام. في حالة الحاجة لمقاس أصغر أو أكبر، يمكن التبديل (00 درهم )."
+    titleFr: "Essayage à la réception & échange gratuit",
+    titleAr: "التجربة عند الاستلام وتبديل مجاني",
+    textFr: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible gratuitement.",
+    textAr: "يمكنك تجربة المنتج عند الاستلام. في حالة الحاجة لمقاس أصغر أو أكبر، يمكن التبديل مجاناً."
   },
-
   whatsapp: {
     number: "212712851636",
     messageFr: "Bonjour, j'ai une question sur SABO YA.",
     messageAr: "مرحباً، لدي سؤال حول منتج صابو يا."
   },
-
   instagram: {
     url: "https://www.instagram.com/pablochoes",
     handle: "@pablochoes"
   },
-
-  // ⚠️ الرابط الحقيقي من Apps Script (تم استبداله)
-  orderEndpoint: "https://script.google.com/macros/s/AKfycbx14sw6F1OQ56VY1xmv1s1HTxZCYAAe1xtgBFkQSNa6K7ja-Zxli4emmScpRG8Z7Q/exec",
-
+  orderEndpoint: "https://script.google.com/macros/s/AKfycbxXl4sW6FiOQ56Yvixmv1s1HTxZxYCYAAeiXtgBFKQsNa6jK7ja-Zxli4emmSCpRGBZ7Q/exec",
   tracking: {
     metaPixelId: "189764237857190",
     tiktokPixelId: "",
     ga4Id: ""
   },
-
   texts: {
     trustBadgeFr: "✅ Paiement à la livraison partout au Maroc — Livraison GRATUITE 🎉",
     trustBadgeAr: "✅ الدفع عند الاستلام في جميع أنحاء المغرب — توصيل مجاني 🎉",
