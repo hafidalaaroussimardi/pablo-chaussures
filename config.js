@@ -37,11 +37,14 @@ window.CONFIG = {
   ],
   sizes: ["40", "41", "42", "43", "44"],
 
-  delivery: {
-    feesFr: "Livraison GRATUITE à Fès • 30 DH pour les autres villes du Maroc",
-    feesAr: "التوصيل مجاني في فاس • 30 درهم لباقي المدن المغربية",
+    delivery: {
+    feesFr: "Livraison GRATUITE partout au Maroc (offre spéciale Nouvel An) 🎉",
+    feesAr: "التوصيل مجاني لجميع أنحاء المغرب (عرض خاص بمناسبة السنة الجديدة) 🎉",
     timeFr: "Délai estimé : 24h à 72h selon la ville",
     timeAr: "المدة المتوقعة: 24 إلى 72 ساعة حسب المدينة",
+    cityFree: "Fès",
+    freeShipping: true,        // ← الشحن مجاني حالياً
+    standardFee: 30,           // ← في حال رجوعك للإعداد القديم: غيّر freeShipping إلى false
     cityFree: "Fès"
   },
 
