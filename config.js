@@ -48,11 +48,11 @@ window.CONFIG = {
     standardFee: 30
   },
 
-    returnPolicy: {
-    titleFr: "Essayage à la réception & échange gratuit",
-    titleAr: "التجربة عند الاستلام وتبديل مجاني",
-    textFr: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible gratuitement.",
-    textAr: "يمكنك تجربة المنتج عند الاستلام. في حالة الحاجة لمقاس أصغر أو أكبر، يمكن التبديل مجاناً."
+  returnPolicy: {
+    titleFr: "Essayage à la réception & échange de taille",
+    titleAr: "التجربة عند الاستلام وتبديل المقاس",
+    textFr: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible (50 DH d'acompte).",
+    textAr: "يمكنك تجربة المنتج عند الاستلام. في حالة الحاجة لمقاس أصغر أو أكبر، يمكن التبديل (00 درهم )."
   },
 
   whatsapp: {
