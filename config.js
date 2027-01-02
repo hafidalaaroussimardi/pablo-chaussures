@@ -37,15 +37,15 @@ window.CONFIG = {
   ],
   sizes: ["40", "41", "42", "43", "44"],
 
-    delivery: {
+  delivery: {
     feesFr: "Livraison GRATUITE partout au Maroc (offre spéciale Nouvel An) 🎉",
     feesAr: "التوصيل مجاني لجميع أنحاء المغرب (عرض خاص بمناسبة السنة الجديدة) 🎉",
     timeFr: "Délai estimé : 24h à 72h selon la ville",
     timeAr: "المدة المتوقعة: 24 إلى 72 ساعة حسب المدينة",
     cityFree: "Fès",
-    freeShipping: true,        // ← الشحن مجاني حالياً
-    standardFee: 30,           // ← في حال رجوعك للإعداد القديم: غيّر freeShipping إلى false
-    cityFree: "Fès"
+    freeCities: ["fes", "fès", "فاس", "fes ", "fès "],
+    freeShipping: true,
+    standardFee: 30
   },
 
   returnPolicy: {
@@ -66,7 +66,7 @@ window.CONFIG = {
     handle: "@pablochoes"
   },
 
-  // ⚠️ IMPORTANT: استبدل XXXXXXXX برابط Apps Script بعد النشر (المرحلة 4)
+  // ✅ الرابط الصحيح (Web App URL)
   orderEndpoint: "https://script.google.com/macros/s/AKfycbxXl4sW6FiOQ56Yvixmv1s1HTxZxYCYAAeiXtgBFKQsNa6jK7ja-Zxli4emmSCpRGBZ7Q/exec",
 
   tracking: {
@@ -76,8 +76,8 @@ window.CONFIG = {
   },
 
   texts: {
-    trustBadgeFr: "✅ Paiement à la livraison partout au Maroc — Livraison GRATUITE à Fès",
-    trustBadgeAr: "✅ الدفع عند الاستلام في جميع أنحاء المغرب — توصيل مجاني في فاس",
+    trustBadgeFr: "✅ Paiement à la livraison partout au Maroc — Livraison GRATUITE 🎉",
+    trustBadgeAr: "✅ الدفع عند الاستلام في جميع أنحاء المغرب — توصيل مجاني 🎉",
     codMsgFr: "Paiement à la livraison – Aucun paiement en ligne nécessaire.",
     codMsgAr: "الدفع عند الاستلام – لا حاجة للدفع عبر الإنترنت.",
     successFr: "Merci ! Votre commande a bien été enregistrée. Notre équipe vous contactera pour confirmer les détails avant l'expédition.",
