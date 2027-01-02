@@ -9,7 +9,6 @@
   let lightboxImages = [];
   let lightboxIndex = 0;
 
-  // ===== i18n =====
   const I18N = {
     fr: {
       trustBadge: C.texts.trustBadgeFr,
@@ -34,7 +33,7 @@
       why2: "Livraison gratuite partout au Maroc 🎉",
       why3: "Fabricant direct — pas d'intermédiaire",
       why4: "Service client disponible",
-      why5: "Échange de taille possible",
+      why5: "Échange de taille gratuit",
       why6: "Confirmation avant expédition",
       howTitle: "Comment commander ?",
       step1: "Choisissez votre couleur et votre taille.",
@@ -59,7 +58,7 @@
       deliveryFees: C.delivery.feesFr,
       deliveryTime: C.delivery.timeFr,
       deliveryNote: "Livraison disponible partout au Maroc.",
-      returnTitle: "Essayage & échange",
+      returnTitle: C.returnPolicy.titleFr,
       returnText: C.returnPolicy.textFr,
       instaTitle: "Suivez notre atelier",
       instaSubtitle: "Photos réelles • Vidéos en plein air • Coulisses de l'atelier",
@@ -92,7 +91,7 @@
       why2: "توصيل مجاني لجميع أنحاء المغرب 🎉",
       why3: "المصنع مباشرة — بدون وسيط",
       why4: "خدمة العملاء متاحة",
-      why5: "تبديل المقاس ممكن",
+      why5: "تبديل المقاس مجاني",
       why6: "تأكيد الطلب قبل الإرسال",
       howTitle: "كيف تطلب؟",
       step1: "اختر اللون والمقاس.",
@@ -117,7 +116,7 @@
       deliveryFees: C.delivery.feesAr,
       deliveryTime: C.delivery.timeAr,
       deliveryNote: "التوصيل متاح لجميع أنحاء المغرب.",
-      returnTitle: "التجربة والتبديل",
+      returnTitle: C.returnPolicy.titleAr,
       returnText: C.returnPolicy.textAr,
       instaTitle: "تابع ورشتنا على إنستغرام",
       instaSubtitle: "صور حقيقية • فيديوهات في الهواء الطلق • كواليس الورشة",
@@ -129,7 +128,6 @@
     }
   };
 
-  // ===== FAQ =====
   const FAQ = {
     fr: [
       { q: "Le paiement se fait-il en ligne ?", a: "Non. Le paiement se fait uniquement à la livraison, en espèces, lorsque vous recevez votre commande." },
@@ -138,7 +136,8 @@
       { q: "Comment ma commande est-elle confirmée ?", a: "Après avoir passé votre commande, notre équipe vous contacte par téléphone pour confirmer les détails avant l'expédition." },
       { q: "Puis-je modifier ma commande ?", a: "Contactez-nous dès que possible via WhatsApp pour modifier votre commande avant l'expédition." },
       { q: "Que se passe-t-il si je suis absent lors de la livraison ?", a: "Le livreur vous contactera pour convenir d'un autre moment de livraison." },
-      { q: "Puis-je retourner ou échanger le produit ?", a: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible gratuitement." },
+      { q: "Puis-je retourner ou échanger le produit ?", a: "Vous pouvez essayer le produit à la réception. En cas de besoin d'une taille plus petite ou plus grande, l'échange est possible gratuitement." }
+    ],
     ar: [
       { q: "هل الدفع يتم عبر الإنترنت؟", a: "لا. الدفع يتم فقط عند الاستلام نقداً عند وصول طلبك." },
       { q: "كيف يعمل الدفع عند الاستلام؟", a: "تطلب دون دفع مسبق. تدفع للموصل عند استلام الطرد." },
@@ -150,7 +149,6 @@
     ]
   };
 
-  // ===== Product =====
   function renderProduct() {
     const p = C.product;
     $("#productName").textContent = state.lang === "ar" ? p.nameAr : p.name;
@@ -161,7 +159,6 @@
     $("#heroImage").alt = p.name;
   }
 
-  // ===== Gallery + Lightbox =====
   function renderGallery() {
     const grid = $("#galleryGrid");
     grid.innerHTML = "";
@@ -170,7 +167,9 @@
       const div = document.createElement("div");
       div.className = "gallery-item";
       const img = document.createElement("img");
-      img.src = src; img.alt = `${C.product.name} – ${i + 1}`; img.loading = "lazy";
+      img.src = src;
+      img.alt = `${C.product.name} – ${i + 1}`;
+      img.loading = "lazy";
       div.appendChild(img);
       div.addEventListener("click", () => openLightbox(i));
       grid.appendChild(div);
@@ -184,10 +183,12 @@
     buildThumbs();
     updateLightbox();
   }
+
   function closeLightbox() {
     $("#lightbox").hidden = true;
     document.body.style.overflow = "";
   }
+
   function updateLightbox() {
     $("#lbImage").src = lightboxImages[lightboxIndex];
     $("#lbImage").alt = `${C.product.name} – ${lightboxIndex + 1}`;
@@ -196,29 +197,52 @@
     const active = document.querySelector("#lbThumbs .lightbox-thumb.active");
     if (active) active.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   }
+
   function buildThumbs() {
     const wrap = $("#lbThumbs");
     if (wrap.children.length === 0) {
       lightboxImages.forEach((src, i) => {
         const btn = document.createElement("button");
-        btn.className = "lightbox-thumb"; btn.type = "button";
+        btn.className = "lightbox-thumb";
+        btn.type = "button";
         btn.setAttribute("aria-label", `Image ${i + 1}`);
         const img = document.createElement("img");
-        img.src = src; img.alt = `${C.product.name} – ${i + 1}`; img.loading = "lazy";
+        img.src = src;
+        img.alt = `${C.product.name} – ${i + 1}`;
+        img.loading = "lazy";
         btn.appendChild(img);
-        btn.addEventListener("click", () => { lightboxIndex = i; updateLightbox(); });
+        btn.addEventListener("click", () => {
+          lightboxIndex = i;
+          updateLightbox();
+        });
         wrap.appendChild(btn);
       });
     }
   }
-  function nextImage() { lightboxIndex = (lightboxIndex + 1) % lightboxImages.length; updateLightbox(); }
-  function prevImage() { lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; updateLightbox(); }
+
+  function nextImage() {
+    lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+    updateLightbox();
+  }
+
+  function prevImage() {
+    lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+    updateLightbox();
+  }
 
   function initLightbox() {
     $("#lbClose").addEventListener("click", closeLightbox);
-    $("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLightbox(); });
-    $("#lbNext").addEventListener("click", (e) => { e.stopPropagation(); nextImage(); });
-    $("#lbPrev").addEventListener("click", (e) => { e.stopPropagation(); prevImage(); });
+    $("#lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    $("#lbNext").addEventListener("click", (e) => {
+      e.stopPropagation();
+      nextImage();
+    });
+    $("#lbPrev").addEventListener("click", (e) => {
+      e.stopPropagation();
+      prevImage();
+    });
     document.addEventListener("keydown", (e) => {
       if ($("#lightbox").hidden) return;
       if (e.key === "Escape") closeLightbox();
@@ -231,22 +255,26 @@
     lb.addEventListener("touchend", (e) => {
       const diff = startX - e.changedTouches[0].screenX;
       if (Math.abs(diff) < 50) return;
-      if (diff > 0) nextImage(); else prevImage();
+      if (diff > 0) nextImage();
+      else prevImage();
     }, { passive: true });
   }
 
-  // ===== Variants =====
   function renderSwatches() {
-    const wrap = $("#colorSwatches"); wrap.innerHTML = "";
+    const wrap = $("#colorSwatches");
+    wrap.innerHTML = "";
     C.colors.forEach((c) => {
       const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "swatch";
-      btn.style.background = c.hex; btn.dataset.color = c.id;
+      btn.type = "button";
+      btn.className = "swatch";
+      btn.style.background = c.hex;
+      btn.dataset.color = c.id;
       btn.setAttribute("aria-label", state.lang === "ar" ? c.labelAr : c.labelFr);
       btn.addEventListener("click", () => selectColor(c.id));
       wrap.appendChild(btn);
     });
   }
+
   function selectColor(id) {
     state.color = id;
     $$("#colorSwatches .swatch").forEach((b) => b.classList.toggle("selected", b.dataset.color === id));
@@ -254,14 +282,19 @@
   }
 
   function renderSizes() {
-    const wrap = $("#sizeButtons"); wrap.innerHTML = "";
+    const wrap = $("#sizeButtons");
+    wrap.innerHTML = "";
     C.sizes.forEach((s) => {
       const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "size-btn"; btn.textContent = s; btn.dataset.size = s;
+      btn.type = "button";
+      btn.className = "size-btn";
+      btn.textContent = s;
+      btn.dataset.size = s;
       btn.addEventListener("click", () => selectSize(s));
       wrap.appendChild(btn);
     });
   }
+
   function selectSize(s) {
     state.size = s;
     $$("#sizeButtons .size-btn").forEach((b) => b.classList.toggle("selected", b.dataset.size === s));
@@ -269,13 +302,21 @@
 
   function initQty() {
     const qty = $("#qty");
-    $("#qtyMinus").addEventListener("click", () => { const v = Math.max(1, parseInt(qty.value, 10) - 1); qty.value = v; state.qty = v; });
-    $("#qtyPlus").addEventListener("click", () => { const v = Math.min(10, parseInt(qty.value, 10) + 1); qty.value = v; state.qty = v; });
+    $("#qtyMinus").addEventListener("click", () => {
+      const v = Math.max(1, parseInt(qty.value, 10) - 1);
+      qty.value = v;
+      state.qty = v;
+    });
+    $("#qtyPlus").addEventListener("click", () => {
+      const v = Math.min(10, parseInt(qty.value, 10) + 1);
+      qty.value = v;
+      state.qty = v;
+    });
   }
 
-  // ===== FAQ =====
   function renderFaq() {
-    const wrap = $("#faq"); wrap.innerHTML = "";
+    const wrap = $("#faq");
+    wrap.innerHTML = "";
     (FAQ[state.lang] || FAQ.fr).forEach((item) => {
       const div = document.createElement("div");
       div.className = "faq-item";
@@ -285,7 +326,6 @@
     });
   }
 
-  // ===== Language =====
   function applyLanguage(lang) {
     state.lang = lang;
     document.documentElement.lang = lang;
@@ -302,11 +342,11 @@
     updateWhatsapp();
   }
 
-  // ===== WhatsApp & Instagram =====
   function updateWhatsapp() {
     const msg = state.lang === "ar" ? C.whatsapp.messageAr : C.whatsapp.messageFr;
     $("#whatsappFloat").href = `https://wa.me/${C.whatsapp.number}?text=${encodeURIComponent(msg)}`;
   }
+
   function setupInstagramLinks() {
     ["#instaLink", "#instaHeroLink", "#instaFooterLink"].forEach((sel) => {
       const el = document.querySelector(sel);
@@ -316,7 +356,6 @@
     if (handle) handle.textContent = C.instagram.handle;
   }
 
-  // ===== Validation =====
   function validateForm() {
     const L = state.lang === "ar";
     const errors = [];
@@ -331,7 +370,6 @@
     return errors;
   }
 
-  // ===== Submit =====
   async function handleSubmit(e) {
     e.preventDefault();
     const errorBox = $("#formError");
@@ -346,9 +384,8 @@
     const city = $("#city").value.trim();
     const cityNorm = city.toLowerCase().trim();
     const freeList = C.delivery.freeCities || [C.delivery.cityFree.toLowerCase()];
-    const isFreeCity = freeList.some(c => cityNorm.includes(c));
+    const isFreeCity = freeList.some((c) => cityNorm.includes(c));
 
-    // الشحن: مجاني تلقائياً إذا freeShipping=true، وإلا 0 لفاس و 30 للباقي
     let deliveryFee;
     if (C.delivery.freeShipping === true) {
       deliveryFee = 0;
@@ -395,7 +432,6 @@
       $("#successBox").hidden = false;
       $("#successBox").scrollIntoView({ behavior: "smooth", block: "center" });
       trackEvent("Purchase", { value: total, currency: payload.currency });
-
     } catch (err) {
       errorBox.textContent = state.lang === "ar"
         ? "حدث خطأ. الرجاء المحاولة مرة أخرى أو التواصل عبر واتساب."
@@ -405,7 +441,6 @@
     }
   }
 
-  // ===== Tracking =====
   function initTracking() {
     const { metaPixelId, tiktokPixelId, ga4Id } = C.tracking;
     if (metaPixelId) {
@@ -465,7 +500,6 @@
     }
   }
 
-  // ===== Init =====
   function init() {
     renderProduct();
     renderGallery();
