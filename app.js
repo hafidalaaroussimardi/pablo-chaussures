@@ -46,7 +46,7 @@
       qtyLabel: "Quantité *",
       nameLabel: "Nom complet *",
       phoneLabel: "Numéro de téléphone *",
-      emailLabel: "Adresse e-mail *",
+      emailLabelOpt: "Adresse e-mail (optionnel)",
       cityLabel: "Ville *",
       addressLabel: "Adresse complète *",
       notesLabel: "Notes supplémentaires (optionnel)",
@@ -104,7 +104,7 @@
       qtyLabel: "الكمية *",
       nameLabel: "الاسم الكامل *",
       phoneLabel: "رقم الهاتف *",
-      emailLabel: "البريد الإلكتروني *",
+      emailLabelOpt: "البريد الإلكتروني (اختياري)",
       cityLabel: "المدينة *",
       addressLabel: "العنوان الكامل *",
       notesLabel: "ملاحظات إضافية (اختياري)",
@@ -325,7 +325,8 @@
     if (!state.size) errors.push(L ? "الرجاء اختيار المقاس." : "Veuillez choisir une taille.");
     if (!$("#fullName").value.trim()) errors.push(L ? "الرجاء إدخال الاسم." : "Veuillez entrer votre nom.");
     if (!/^[0-9+\s-]{8,}$/.test($("#phone").value.trim())) errors.push(L ? "رقم هاتف غير صالح." : "Numéro de téléphone invalide.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim())) errors.push(L ? "بريد إلكتروني غير صالح." : "E-mail invalide.");
+        const emailVal = $("#email").value.trim();
+    if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) errors.push(L ? "بريد إلكتروني غير صالح." : "E-mail invalide.");
     if (!$("#city").value.trim()) errors.push(L ? "الرجاء إدخال المدينة." : "Veuillez entrer votre ville.");
     if (!$("#address").value.trim()) errors.push(L ? "الرجاء إدخال العنوان." : "Veuillez entrer votre adresse.");
     return errors;
@@ -343,9 +344,19 @@
       return;
     }
 
-    const city = $("#city").value.trim();
-    const isFreeCity = city.toLowerCase().includes(C.delivery.cityFree.toLowerCase());
-    const deliveryFee = isFreeCity ? 0 : 30;
+        const city = $("#city").value.trim();
+    const cityNorm = city.toLowerCase().trim();
+    const freeList = C.delivery.freeCities || [C.delivery.cityFree.toLowerCase()];
+    const isFreeCity = freeList.some(c => cityNorm.includes(c));
+
+    // إذا الشحن مجاني مؤقتاً (عرض السنة الجديدة) → 0
+    // وإلا → 0 لفاس، 30 لباقي المدن
+    let deliveryFee;
+    if (C.delivery.freeShipping === true) {
+      deliveryFee = 0;
+    } else {
+      deliveryFee = isFreeCity ? 0 : C.delivery.standardFee;
+    }
     const total = C.product.price * state.qty + deliveryFee;
 
     const payload = {
