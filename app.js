@@ -31,7 +31,7 @@
       feat4Desc: "Cadeaux réguliers et avantages réservés à nos clients fidèles.",
       whyTitle: "Pourquoi commander chez nous ?",
       why1: "Paiement à la livraison",
-      why2: "Livraison partout au Maroc",
+      why2: "Livraison gratuite partout au Maroc 🎉",
       why3: "Fabricant direct — pas d'intermédiaire",
       why4: "Service client disponible",
       why5: "Échange de taille possible",
@@ -89,7 +89,7 @@
       feat4Desc: "هدايا منتظمة ومزايا خاصة لزبنائنا الأوفياء.",
       whyTitle: "لماذا تطلب منا؟",
       why1: "الدفع عند الاستلام",
-      why2: "التوصيل لجميع أنحاء المغرب",
+      why2: "توصيل مجاني لجميع أنحاء المغرب 🎉",
       why3: "المصنع مباشرة — بدون وسيط",
       why4: "خدمة العملاء متاحة",
       why5: "تبديل المقاس ممكن",
@@ -134,7 +134,7 @@
     fr: [
       { q: "Le paiement se fait-il en ligne ?", a: "Non. Le paiement se fait uniquement à la livraison, en espèces, lorsque vous recevez votre commande." },
       { q: "Comment fonctionne le paiement à la livraison ?", a: "Vous commandez sans payer en ligne. Vous payez le livreur au moment de la réception de votre colis." },
-      { q: "Livrez-vous partout au Maroc ?", a: "Oui, nous livrons partout au Maroc. La livraison est GRATUITE à Fès et coûte 30 DH pour les autres villes." },
+      { q: "Livrez-vous partout au Maroc ?", a: "Oui, nous livrons partout au Maroc, et la livraison est GRATUITE pendant notre offre spéciale Nouvel An 🎉." },
       { q: "Comment ma commande est-elle confirmée ?", a: "Après avoir passé votre commande, notre équipe vous contacte par téléphone pour confirmer les détails avant l'expédition." },
       { q: "Puis-je modifier ma commande ?", a: "Contactez-nous dès que possible via WhatsApp pour modifier votre commande avant l'expédition." },
       { q: "Que se passe-t-il si je suis absent lors de la livraison ?", a: "Le livreur vous contactera pour convenir d'un autre moment de livraison." },
@@ -143,7 +143,7 @@
     ar: [
       { q: "هل الدفع يتم عبر الإنترنت؟", a: "لا. الدفع يتم فقط عند الاستلام نقداً عند وصول طلبك." },
       { q: "كيف يعمل الدفع عند الاستلام؟", a: "تطلب دون دفع مسبق. تدفع للموصل عند استلام الطرد." },
-      { q: "هل توصلون لجميع أنحاء المغرب؟", a: "نعم، نوصل لجميع أنحاء المغرب. التوصيل مجاني في فاس و30 درهم لباقي المدن." },
+      { q: "هل توصلون لجميع أنحاء المغرب؟", a: "نعم، نوصل لجميع أنحاء المغرب، والتوصيل مجاني خلال عرض السنة الجديدة 🎉." },
       { q: "كيف يتم تأكيد طلبي؟", a: "بعد تقديم الطلب، يتصل بك فريقنا هاتفياً لتأكيد التفاصيل قبل الإرسال." },
       { q: "هل يمكنني تعديل طلبي؟", a: "تواصل معنا عبر واتساب في أقرب وقت لتعديل طلبك قبل الإرسال." },
       { q: "ماذا يحدث إذا لم أكن متواجداً عند التوصيل؟", a: "سيتصل بك الموصل لتحديد موعد آخر للتوصيل." },
@@ -325,7 +325,7 @@
     if (!state.size) errors.push(L ? "الرجاء اختيار المقاس." : "Veuillez choisir une taille.");
     if (!$("#fullName").value.trim()) errors.push(L ? "الرجاء إدخال الاسم." : "Veuillez entrer votre nom.");
     if (!/^[0-9+\s-]{8,}$/.test($("#phone").value.trim())) errors.push(L ? "رقم هاتف غير صالح." : "Numéro de téléphone invalide.");
-        const emailVal = $("#email").value.trim();
+    const emailVal = $("#email").value.trim();
     if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) errors.push(L ? "بريد إلكتروني غير صالح." : "E-mail invalide.");
     if (!$("#city").value.trim()) errors.push(L ? "الرجاء إدخال المدينة." : "Veuillez entrer votre ville.");
     if (!$("#address").value.trim()) errors.push(L ? "الرجاء إدخال العنوان." : "Veuillez entrer votre adresse.");
@@ -344,13 +344,12 @@
       return;
     }
 
-        const city = $("#city").value.trim();
+    const city = $("#city").value.trim();
     const cityNorm = city.toLowerCase().trim();
     const freeList = C.delivery.freeCities || [C.delivery.cityFree.toLowerCase()];
     const isFreeCity = freeList.some(c => cityNorm.includes(c));
 
-    // إذا الشحن مجاني مؤقتاً (عرض السنة الجديدة) → 0
-    // وإلا → 0 لفاس، 30 لباقي المدن
+    // الشحن: مجاني تلقائياً إذا freeShipping=true، وإلا 0 لفاس و 30 للباقي
     let deliveryFee;
     if (C.delivery.freeShipping === true) {
       deliveryFee = 0;
@@ -386,17 +385,12 @@
     trackEvent("InitiateCheckout", { value: total, currency: payload.currency });
 
     try {
-      if (C.orderEndpoint.includes("XXXXXXXX")) {
-        console.log("MODE TEST — payload:", payload);
-        await new Promise((r) => setTimeout(r, 800));
-      } else {
-        await fetch(C.orderEndpoint, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-      }
+      await fetch(C.orderEndpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
 
       $("#orderForm").hidden = true;
       $("#successBox").hidden = false;
